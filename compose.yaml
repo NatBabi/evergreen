@@ -1,0 +1,29 @@
+# Evergreen Ethiopia Local Development Stack
+# Services: PostgreSQL Database
+# Run: docker compose up -d
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: evergreen-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: ${POSTGRES_DB:-evergreen}
+      PGDATA: /var/lib/postgresql/data/pgdata
+    ports:
+      # Bind to loopback (127.0.0.1) for secure local host access
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-evergreen}"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 10s
+
+volumes:
+  postgres_data:
+    driver: local
