@@ -313,6 +313,9 @@ export async function adminUpdatePlant(
     descriptionAm?: string;
     sizeNote?: string;
     published?: boolean;
+    light?: string;
+    water?: string;
+    difficulty?: string;
     variants?: Array<{
       id?: number;
       nameEn: string;
@@ -341,6 +344,9 @@ export async function adminUpdatePlant(
   if (data.descriptionAm !== undefined) updateData.descriptionAm = data.descriptionAm;
   if (data.sizeNote !== undefined) updateData.sizeNote = data.sizeNote;
   if (data.published !== undefined) updateData.published = data.published;
+  if (data.light !== undefined) updateData.light = data.light;
+  if (data.water !== undefined) updateData.water = data.water;
+  if (data.difficulty !== undefined) updateData.difficulty = data.difficulty;
 
   const updated = await prisma.plant.update({
     where: { id },
@@ -392,3 +398,144 @@ export async function adminUpdatePlant(
 
   return updated;
 }
+
+/**
+ * Admin: Create a new plant specimen
+ */
+export async function adminCreatePlant(data: {
+  nameEn: string;
+  nameAm?: string;
+  botanicalName?: string;
+  priceEtb: number;
+  stockStatus?: "in_stock" | "ask" | "seasonal" | "out";
+  sizeNote?: string;
+  category?: string;
+  imageUrl?: string;
+  images?: Array<{ url: string; altEn?: string }>;
+  descriptionEn?: string;
+  descriptionAm?: string;
+  light?: string;
+  water?: string;
+  difficulty?: string;
+  variants?: Array<{
+    nameEn: string;
+    nameAm?: string;
+    heightRange?: string;
+    priceEtb: number;
+    stockStatus?: string;
+    isDefault?: boolean;
+    sortOrder?: number;
+  }>;
+}) {
+  const session = await requireAdminAuth();
+  const slug = data.nameEn.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
+
+  const galleryImages =
+    data.images && data.images.length > 0
+      ? data.images.map((img, idx) => ({
+          url: img.url,
+          altEn: img.altEn || data.nameEn,
+          sort: idx,
+        }))
+      : data.imageUrl
+      ? [{ url: data.imageUrl, altEn: data.nameEn, sort: 0 }]
+      : [];
+
+  if (isDatabaseConfigured()) {
+    const categorySlug = (data.category || "indoor").toLowerCase().replace(/[^a-z0-9]+/g, "-");
+    const categoryName = data.category || "Indoor Plants";
+
+    const created = await prisma.plant.create({
+      data: {
+        slug: `${slug}-${Date.now().toString().slice(-4)}`,
+        nameEn: data.nameEn,
+        nameAm: data.nameAm || null,
+        botanicalName: data.botanicalName || null,
+        priceEtb: data.priceEtb,
+        stockStatus: (data.stockStatus || "in_stock") as any,
+        sizeNote: data.sizeNote || "30–50 cm",
+        descriptionEn: data.descriptionEn || null,
+        descriptionAm: data.descriptionAm || null,
+        light: data.light || null,
+        water: data.water || null,
+        difficulty: data.difficulty || null,
+        published: true,
+        category: {
+          connectOrCreate: {
+            where: { slug: categorySlug },
+            create: { slug: categorySlug, nameEn: categoryName },
+          },
+        },
+        images:
+          galleryImages.length > 0
+            ? {
+                create: galleryImages,
+              }
+            : undefined,
+        variants:
+          data.variants && data.variants.length > 0
+            ? {
+                create: data.variants.map((v, idx) => ({
+                  nameEn: v.nameEn,
+                  nameAm: v.nameAm || null,
+                  heightRange: v.heightRange || null,
+                  priceEtb: v.priceEtb,
+                  stockStatus: (v.stockStatus || "in_stock") as any,
+                  isDefault: v.isDefault ?? idx === 0,
+                  sortOrder: v.sortOrder ?? idx + 1,
+                })),
+              }
+            : undefined,
+      },
+      include: {
+        images: true,
+        variants: true,
+      },
+    });
+
+    await prisma.auditLog.create({
+      data: {
+        adminId: session.userId || null,
+        action: "CREATE_PLANT",
+        entity: "Plant",
+        entityId: String(created.id),
+      },
+    });
+
+    return created;
+  }
+
+  // Fallback for preview mode without DB
+  return {
+    id: Date.now(),
+    slug,
+    nameEn: data.nameEn,
+    nameAm: data.nameAm || null,
+    botanicalName: data.botanicalName || null,
+    priceEtb: data.priceEtb,
+    stockStatus: data.stockStatus || "in_stock",
+    sizeNote: data.sizeNote || "30–50 cm",
+    descriptionEn: data.descriptionEn || null,
+    descriptionAm: data.descriptionAm || null,
+    light: data.light || null,
+    water: data.water || null,
+    difficulty: data.difficulty || null,
+    published: true,
+    updatedAt: new Date(),
+    variants: (data.variants || []).map((v, idx) => ({
+      id: idx + 1,
+      nameEn: v.nameEn,
+      nameAm: v.nameAm || null,
+      heightRange: v.heightRange || null,
+      priceEtb: v.priceEtb,
+      stockStatus: v.stockStatus || "in_stock",
+      isDefault: v.isDefault ?? idx === 0,
+      sortOrder: v.sortOrder ?? idx + 1,
+    })),
+    images:
+      galleryImages.length > 0
+        ? galleryImages.map((img, idx) => ({ id: idx + 1, url: img.url, altEn: img.altEn, altAm: null, sort: idx }))
+        : [{ id: 1, url: "https://images.unsplash.com/photo-1614594975525-e45190c55d0b", altEn: data.nameEn, altAm: null, sort: 0 }],
+  };
+}
+

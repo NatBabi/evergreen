@@ -14,6 +14,10 @@ import {
   Plus,
   Trash2,
   RefreshCw,
+  Sun,
+  Droplets,
+  HeartHandshake,
+  Sparkles,
 } from "lucide-react";
 
 interface VariantForm {
@@ -47,6 +51,10 @@ function PlantEditClient() {
   const [priceEtb, setPriceEtb] = useState<number>(0);
   const [stockStatus, setStockStatus] = useState<"in_stock" | "ask" | "seasonal" | "out">("ask");
   const [sizeNote, setSizeNote] = useState("");
+  const [light, setLight] = useState("Bright indirect light");
+  const [water, setWater] = useState("Every 7–10 days when topsoil is dry");
+  const [difficulty, setDifficulty] = useState("Beginner friendly");
+  const [petSafety, setPetSafety] = useState("Indoor & Home Safe · Highland Acclimatized (2,350M)");
   const [images, setImages] = useState<Array<{ url: string; altEn?: string }>>([]);
   const [variants, setVariants] = useState<VariantForm[]>([]);
 
@@ -71,6 +79,10 @@ function PlantEditClient() {
         setPriceEtb(Number(p.priceEtb || 0));
         setStockStatus(p.stockStatus || "ask");
         setSizeNote(p.sizeNote || "");
+        setLight(p.light || "Bright indirect light");
+        setWater(p.water || "Every 7–10 days when topsoil is dry");
+        setDifficulty(p.difficulty || "Beginner friendly");
+        setPetSafety(p.chips?.petSafe || "Indoor & Home Safe · Highland Acclimatized (2,350M)");
         setImages(p.images || []);
         setVariants(
           p.variants?.map((v: any) => ({
@@ -182,6 +194,9 @@ function PlantEditClient() {
         priceEtb: Number(priceEtb),
         stockStatus,
         sizeNote,
+        light,
+        water,
+        difficulty,
         variants,
       };
 
@@ -220,24 +235,24 @@ function PlantEditClient() {
   return (
     <div className="space-y-6 max-w-3xl mx-auto">
       {/* Top Navigation */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <Link
           href="/admin/plants"
-          className="inline-flex items-center gap-2 text-xs font-mono text-ivory/70 hover:text-ivory bg-forest/40 px-3 py-1.5 rounded-full border border-ivory/10 transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-mono text-ivory/70 hover:text-ivory bg-forest/40 px-4 py-2 min-h-10 rounded-full border border-ivory/10 transition-colors"
         >
-          <ArrowLeft className="w-4 h-4 text-leaf" />
+          <ArrowLeft className="size-4 text-leaf" aria-hidden="true" />
           <span>Back to stock list</span>
         </Link>
-        <span className="text-xs font-mono text-ivory/40">Specimen #{plantId}</span>
+        <span className="text-xs font-mono text-ivory/40 tabular-nums">Specimen #{plantId}</span>
       </div>
 
       <div className="bg-[#0b241b] border border-ivory/15 rounded-3xl p-5 sm:p-8 shadow-xl">
-        <div className="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-ivory/10">
-          <div>
-            <h1 className="font-heading font-extrabold text-2xl text-ivory tracking-tight">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-4 border-b border-ivory/10">
+          <div className="min-w-0">
+            <h1 className="font-heading font-extrabold text-2xl text-ivory text-balance">
               Edit Specimen: {nameEn || "New Plant"}
             </h1>
-            <p className="font-serif italic text-xs text-ivory/60">{botanicalName}</p>
+            <p className="font-serif italic text-xs text-ivory/60 text-pretty">{botanicalName}</p>
           </div>
 
           <button
@@ -446,6 +461,78 @@ function PlantEditClient() {
             )}
           </div>
 
+          {/* Botanical Care Guide & Characteristics */}
+          <div className="pt-4 border-t border-ivory/10 space-y-4">
+            <div>
+              <span className="text-xs font-mono uppercase tracking-wider text-leaf font-bold block">
+                Botanical Care Guide & Characteristics
+              </span>
+              <span className="text-[11px] font-mono text-ivory/50">
+                These care attributes pop up on the customer plant details page
+              </span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-mono text-ivory/70 uppercase mb-1 flex items-center gap-1.5">
+                  <Sun className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Light Requirements</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Bright indirect light"
+                  value={light}
+                  onChange={(e) => setLight(e.target.value)}
+                  className="w-full px-4 py-2 rounded-full bg-forest/40 border border-ivory/20 text-ivory text-xs focus:outline-none focus:border-leaf min-h-[40px]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono text-ivory/70 uppercase mb-1 flex items-center gap-1.5">
+                  <Droplets className="w-3.5 h-3.5 text-blue-400" />
+                  <span>Watering Cadence</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Every 7–10 days when topsoil is dry"
+                  value={water}
+                  onChange={(e) => setWater(e.target.value)}
+                  className="w-full px-4 py-2 rounded-full bg-forest/40 border border-ivory/20 text-ivory text-xs focus:outline-none focus:border-leaf min-h-[40px]"
+                />
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label className="block text-xs font-mono text-ivory/70 uppercase mb-1 flex items-center gap-1.5">
+                  <HeartHandshake className="w-3.5 h-3.5 text-leaf" />
+                  <span>Care Difficulty / Level</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Beginner friendly / Easy care"
+                  value={difficulty}
+                  onChange={(e) => setDifficulty(e.target.value)}
+                  className="w-full px-4 py-2 rounded-full bg-forest/40 border border-ivory/20 text-ivory text-xs focus:outline-none focus:border-leaf min-h-[40px]"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-mono text-ivory/70 uppercase mb-1 flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+                  <span>Safety & Acclimatization Snippet</span>
+                </label>
+                <input
+                  type="text"
+                  placeholder="e.g. Indoor Safe · Acclimatized to 2,350M Elevation"
+                  value={petSafety}
+                  onChange={(e) => setPetSafety(e.target.value)}
+                  className="w-full px-4 py-2 rounded-full bg-forest/40 border border-ivory/20 text-ivory text-xs focus:outline-none focus:border-leaf min-h-[40px]"
+                />
+              </div>
+            </div>
+          </div>
+
           {/* Pricing & Stock Settings */}
           <div className="pt-2 border-t border-ivory/10 grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
@@ -494,52 +581,52 @@ function PlantEditClient() {
 
           {/* Size Variants Table / Manager */}
           <div className="pt-4 border-t border-ivory/10">
-            <div className="flex items-center justify-between mb-3">
-              <div>
-                <span className="text-xs font-mono uppercase tracking-wider text-ivory/70 block">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div className="min-w-0">
+                <span className="text-xs font-mono uppercase text-ivory/70 block">
                   Size & Pot Variants (Optional)
                 </span>
-                <span className="text-[11px] font-mono text-ivory/50">
+                <span className="text-[11px] font-mono text-ivory/50 text-pretty">
                   Different heights and prices for this specimen
                 </span>
               </div>
               <button
                 type="button"
                 onClick={handleAddVariant}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-forest/60 hover:bg-forest text-leaf text-xs font-semibold border border-ivory/15 transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-2 min-h-10 rounded-full bg-forest/60 hover:bg-forest text-leaf text-xs font-semibold border border-ivory/15 transition-colors shrink-0"
               >
-                <Plus className="w-3.5 h-3.5" />
+                <Plus className="size-3.5" aria-hidden="true" />
                 <span>Add size variant</span>
               </button>
             </div>
 
-            <div className="space-y-2.5">
+            <div className="space-y-3">
               {variants.map((v, i) => (
                 <div
                   key={i}
-                  className="bg-forest/30 border border-ivory/15 rounded-2xl p-3 flex flex-col sm:flex-row items-start sm:items-center gap-2.5 justify-between"
+                  className="bg-forest/30 border border-ivory/15 rounded-2xl p-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 justify-between"
                 >
-                  <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 flex-1 w-full">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 flex-1 w-full">
                     <input
                       type="text"
                       placeholder="Size name (e.g. Living Room)"
                       value={v.nameEn}
                       onChange={(e) => handleUpdateVariant(i, "nameEn", e.target.value)}
-                      className="px-3 py-1.5 rounded-full bg-forest/50 border border-ivory/15 text-xs text-ivory min-h-[36px]"
+                      className="px-3 py-2 rounded-full bg-forest/50 border border-ivory/15 text-xs text-ivory min-h-10"
                     />
                     <input
                       type="text"
                       placeholder="Height (e.g. 70–85 cm)"
                       value={v.heightRange || ""}
                       onChange={(e) => handleUpdateVariant(i, "heightRange", e.target.value)}
-                      className="px-3 py-1.5 rounded-full bg-forest/50 border border-ivory/15 text-xs text-ivory min-h-[36px]"
+                      className="px-3 py-2 rounded-full bg-forest/50 border border-ivory/15 text-xs text-ivory min-h-10"
                     />
                     <input
                       type="number"
                       placeholder="Price (ETB)"
                       value={v.priceEtb}
                       onChange={(e) => handleUpdateVariant(i, "priceEtb", Number(e.target.value))}
-                      className="px-3 py-1.5 rounded-full bg-forest/50 border border-ivory/15 text-xs text-ivory font-mono font-semibold text-leaf min-h-[36px]"
+                      className="px-3 py-2 rounded-full bg-forest/50 border border-ivory/15 text-xs font-mono font-semibold text-leaf tabular-nums min-h-10"
                     />
                   </div>
 
