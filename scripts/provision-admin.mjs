@@ -86,10 +86,13 @@ async function provision() {
   if (isDbConfigured) {
     try {
       const { PrismaClient } = await import("@prisma/client");
-      const prisma = new PrismaClient();
+      const { PrismaPg } = await import("@prisma/adapter-pg");
+      const adapter = new PrismaPg({ connectionString: dbUrl });
+      const prisma = new PrismaClient({ adapter });
       console.log("Connecting to database to provision AdminUser record...");
 
-      const admin = await prisma.adminUser.upsert({
+      // Timeout database operation after 3 seconds if unreachable
+      const upsertPromise = prisma.adminUser.upsert({
         where: { email },
         update: {
           passwordHash,
@@ -106,10 +109,16 @@ async function provision() {
         },
       });
 
+      const timeoutPromise = new Promise((_, reject) =>
+        setTimeout(() => reject(new Error("Database connection timed out")), 3000)
+      );
+
+      const admin = await Promise.race([upsertPromise, timeoutPromise]);
+
       await prisma.$disconnect();
       console.log(`✅ Admin user successfully provisioned in database (ID: ${admin.id})`);
     } catch (err) {
-      console.error("⚠️ Database write failed:", err.message);
+      console.error("⚠️ Database write failed or timed out:", err.message);
       console.log("Falling back to local secure environment provisioning...\n");
       saveLocalFallback(email, passwordHash);
     }

@@ -2,12 +2,13 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
-import { Lock, Mail, ArrowRight, ShieldCheck, AlertCircle } from "lucide-react";
+import { Lock, Mail, ArrowRight, ShieldCheck, AlertCircle, Eye, EyeOff } from "lucide-react";
 
 export default function AdminLoginPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -30,11 +31,12 @@ export default function AdminLoginPage() {
       }
 
       if (data.mustChangePassword) {
-        router.push("/admin/change-password");
+        window.location.href = "/admin/change-password";
       } else {
-        router.push("/admin/plants");
+        const params = new URLSearchParams(window.location.search);
+        const redirect = params.get("redirect") || "/admin/plants";
+        window.location.href = redirect;
       }
-      router.refresh();
     } catch (err: any) {
       setError(err.message || "Failed to log in");
     } finally {
@@ -90,14 +92,27 @@ export default function AdminLoginPage() {
             <div className="relative">
               <Lock className="w-4 h-4 text-ivory/40 absolute left-3.5 top-3.5" />
               <input
-                type="password"
+                type={showPassword ? "text" : "password"}
                 required
                 autoComplete="current-password"
                 placeholder="••••••••••••"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-full bg-forest/40 border border-ivory/20 text-ivory text-sm placeholder:text-ivory/30 focus:outline-none focus:border-leaf focus:ring-1 focus:ring-leaf transition-colors min-h-[44px]"
+                className="w-full pl-10 pr-11 py-2.5 rounded-full bg-forest/40 border border-ivory/20 text-ivory text-sm placeholder:text-ivory/30 focus:outline-none focus:border-leaf focus:ring-1 focus:ring-leaf transition-colors min-h-[44px]"
               />
+              <button
+                type="button"
+                onClick={() => setShowPassword((prev) => !prev)}
+                className="absolute right-3.5 top-1/2 -translate-y-1/2 text-ivory/40 hover:text-ivory transition-colors p-1 rounded-full focus:outline-none focus:text-leaf"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                title={showPassword ? "Hide password" : "Show password"}
+              >
+                {showPassword ? (
+                  <EyeOff className="w-4 h-4" />
+                ) : (
+                  <Eye className="w-4 h-4" />
+                )}
+              </button>
             </div>
           </div>
 

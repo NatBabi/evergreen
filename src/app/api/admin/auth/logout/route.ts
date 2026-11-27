@@ -1,8 +1,16 @@
 import { NextResponse } from "next/server";
-import { SESSION_COOKIE_NAME } from "@/lib/auth";
+import { auth } from "@/lib/auth";
 
-export async function POST() {
-  const response = NextResponse.json({ success: true, message: "Logged out" });
-  response.cookies.delete(SESSION_COOKIE_NAME);
-  return response;
+export async function POST(request: Request) {
+  await auth.logout();
+  const acceptHeader = request.headers.get("accept") || "";
+  if (acceptHeader.includes("text/html")) {
+    return NextResponse.redirect(new URL("/admin/login", request.url), 303);
+  }
+  return NextResponse.json({ success: true, message: "Logged out" });
+}
+
+export async function GET(request: Request) {
+  await auth.logout();
+  return NextResponse.redirect(new URL("/admin/login", request.url), 303);
 }
