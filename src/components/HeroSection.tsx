@@ -64,8 +64,8 @@ export function HeroSection() {
           loop
           muted
           playsInline
-          preload="metadata"
-          poster="https://images.unsplash.com/photo-1545241047-6083a3684587?auto=format&fit=crop&w=1600&q=75"
+          preload="auto"
+          poster="/video/hero-poster.jpg"
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none scale-[1.01]"
         >
           <source src="/video/natural_warm_image.mp4" type="video/mp4" />
