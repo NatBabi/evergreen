@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useLanguage } from "@/context/LanguageContext";
 import { useTheme } from "@/context/ThemeContext";
 import {
-  ArrowDown,
+  ArrowRight,
   MessageCircle,
   HeartHandshake,
 } from "lucide-react";
@@ -46,11 +46,13 @@ export function HeroSection() {
       "Hi Evergreen, I'm looking for plants for my home in Addis. Can you help me pick one for my room's light?"
     );
 
+  const primaryCtaLabel = content.hero.primaryCta.replace(/\s*→\s*$/, "");
+
   return (
     <section
       id="top"
       ref={heroRef}
-      className={`relative w-full min-h-[90vh] sm:min-h-screen flex flex-col justify-center bg-transparent pt-28 sm:pt-36 pb-16 sm:pb-24 transition-colors duration-300 ${
+      className={`relative w-full min-h-dvh flex flex-col justify-center bg-transparent pt-28 sm:pt-36 pb-12 sm:pb-24 transition-colors duration-300 ${
         isDark ? "text-ivory" : "text-forest"
       }`}
       aria-label="Evergreen Ethiopia Hero"
@@ -91,11 +93,11 @@ export function HeroSection() {
         />
       </div>
 
-      {/* Main Hero Content - Vertically centered in viewport */}
+      {/* Main Hero Content - Vertically balanced inside the viewport */}
       <div className="relative z-20 w-full max-w-[1128px] mx-auto px-4 sm:px-8 lg:px-12 my-auto">
         <div className="max-w-[820px] text-left">
           {/* Stately Botanical Headline */}
-          <h1 className={`hero-stagger font-heading font-extrabold text-4xl sm:text-6xl md:text-7xl lg:text-[76px] tracking-tight leading-[1.04] mb-6 sm:mb-8 ${
+          <h1 className={`hero-stagger font-heading font-extrabold text-[40px] sm:text-6xl md:text-7xl lg:text-[76px] tracking-tight leading-[1.06] mb-5 sm:mb-8 text-balance ${
             isDark ? "text-ivory" : "text-forest"
           }`}>
             <span>{content.hero.headlineMain}</span>
@@ -106,42 +108,42 @@ export function HeroSection() {
           </h1>
 
           {/* Subheadline: altitude grown, delivered to door */}
-          <p className={`hero-stagger font-sans text-base sm:text-xl leading-relaxed font-normal mb-8 sm:mb-10 max-w-[680px] ${
+          <p className={`hero-stagger font-sans text-base sm:text-xl leading-relaxed font-normal mb-8 sm:mb-10 max-w-[680px] text-pretty ${
             isDark ? "text-ivory/90" : "text-forest/85"
           }`}>
             {content.hero.subheadline}
           </p>
 
-          {/* Primary Action CTAs - Larger balanced pill buttons */}
-          <div className="hero-stagger flex flex-wrap items-center gap-3 sm:gap-4 mb-4">
+          {/* Primary Action CTAs - Full-width stacked on mobile, inline pills on desktop */}
+          <div className="hero-stagger flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-4 mb-6 sm:mb-5">
             <a
               href="#plants"
-              className="px-8 sm:px-9 py-4 rounded-full bg-leaf text-ivory font-semibold text-base sm:text-lg leading-6 tracking-wide hover:bg-leaf/90 transition-all duration-200 shadow-lg flex items-center gap-2 group active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf min-h-[52px]"
+              className="w-full sm:w-auto justify-center px-8 sm:px-9 py-4 rounded-full bg-leaf text-ivory font-semibold text-base sm:text-lg leading-6 hover:bg-leaf/90 transition-colors duration-200 shadow-lg flex items-center gap-2 group active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf min-h-12"
             >
-              <span>{content.hero.primaryCta}</span>
-              <ArrowDown className="w-4 h-4 transition-transform group-hover:translate-y-1" />
+              <span>{primaryCtaLabel}</span>
+              <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" aria-hidden="true" />
             </a>
 
             <a
               href={whatsappDirectUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`px-8 sm:px-9 py-4 rounded-full backdrop-blur-md font-semibold text-base sm:text-lg leading-6 tracking-wide transition-all duration-200 flex items-center gap-2 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf min-h-[52px] border ${
+              className={`w-full sm:w-auto justify-center px-8 sm:px-9 py-4 rounded-full backdrop-blur-md font-semibold text-base sm:text-lg leading-6 transition-colors duration-200 flex items-center gap-2 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-leaf min-h-12 border ${
                 isDark
                   ? "bg-ivory/12 hover:bg-ivory/20 text-ivory border-ivory/25"
                   : "bg-white/90 hover:bg-white text-forest border-forest/15 shadow-sm"
               }`}
             >
-              <MessageCircle className="w-5 h-5 text-leaf" />
+              <MessageCircle className="size-5 text-leaf shrink-0" aria-hidden="true" />
               <span>{content.hero.secondaryCta}</span>
             </a>
           </div>
 
           {/* Micro-reassurance directly under the CTA */}
-          <div className={`hero-stagger flex items-center gap-2 text-xs font-sans leading-4 ${
+          <div className={`hero-stagger flex items-start sm:items-center gap-2.5 pt-2 text-xs sm:text-sm font-sans leading-5 text-pretty ${
             isDark ? "text-ivory/80" : "text-forest/80"
           }`}>
-            <HeartHandshake className="w-4 h-4 text-leaf shrink-0" />
+            <HeartHandshake className="size-4 text-leaf shrink-0 mt-0.5 sm:mt-0" aria-hidden="true" />
             <span>{content.hero.microReassurance}</span>
           </div>
         </div>

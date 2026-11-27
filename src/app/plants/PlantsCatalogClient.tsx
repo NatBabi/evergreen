@@ -325,10 +325,10 @@ export default function PlantsCatalogClient() {
           <button
             type="button"
             onClick={() => setMobileFiltersOpen((prev) => !prev)}
-            className={`w-full flex items-center justify-between py-3 px-4 rounded-2xl border text-xs font-semibold leading-none shadow-sm transition-colors min-h-[46px] ${
+            className={`w-full flex items-center justify-between py-3 px-4 rounded-[14px] border text-xs font-semibold leading-none shadow-chaka-card transition-colors min-h-[46px] ${
               isDark
                 ? "bg-forest/60 border-ivory/15 text-ivory hover:bg-forest/80"
-                : "bg-white border-forest/15 text-forest hover:bg-forest/5"
+                : "bg-white border-[#e2e9e4] text-[#333333] hover:bg-[#f4f7f4]"
             }`}
             aria-expanded={mobileFiltersOpen}
             aria-label="Toggle filter plants controls"
@@ -409,7 +409,7 @@ export default function PlantsCatalogClient() {
                           ? "bg-leaf text-ivory ring-2 ring-leaf ring-offset-2 shadow-md font-bold"
                           : isDark
                             ? "bg-forest/50 border border-ivory/15 text-ivory/85 hover:bg-forest/80 hover:text-ivory"
-                            : "bg-white/90 border border-forest/15 text-forest/85 hover:bg-white hover:text-forest shadow-sm"
+                            : "bg-[#f4f7f4] border border-[#e2e9e4] text-[#78837c] hover:bg-white hover:text-[#333333] shadow-sm"
                       }`}
                     >
                       <Icon
@@ -426,7 +426,7 @@ export default function PlantsCatalogClient() {
                               : "bg-white text-forest"
                             : isDark
                               ? "bg-ivory/10 text-ivory/80"
-                              : "bg-forest/5 text-forest/80"
+                              : "bg-white text-[#78837c]"
                         }`}
                       >
                         {count}
@@ -438,14 +438,14 @@ export default function PlantsCatalogClient() {
             </div>
 
             {/* Results Title & Count Header */}
-            <div className="flex items-center justify-between pb-3 mb-6 border-b border-forest/10 dark:border-ivory/10">
+            <div className="flex items-center justify-between pb-3 mb-6 border-b border-[#e2e9e4] dark:border-ivory/10">
               <div>
-                <h1 className="font-heading font-bold text-xl sm:text-2xl tracking-tight leading-none">
+                <h1 className="font-heading font-bold text-xl sm:text-2xl tracking-tight leading-none text-[#333333] dark:text-ivory">
                   {activeFilter === "all"
                     ? "Plants"
                     : CATEGORY_OPTIONS.find((c) => c.id === activeFilter)?.label}
                 </h1>
-                <p className="text-xs font-sans mt-1 text-ivory/70 dark:text-ivory/70 opacity-80 leading-none">
+                <p className="text-xs font-sans mt-1 text-[#78837c] dark:text-ivory/70 leading-none">
                   Showing {filteredPlants.length} of {plantList.length} plants
                 </p>
               </div>
@@ -455,7 +455,7 @@ export default function PlantsCatalogClient() {
                   type="button"
                   onClick={handleResetFilters}
                   className={`text-xs flex items-center gap-1 font-medium transition-colors ${
-                    isDark ? "text-leaf hover:text-white" : "text-leaf hover:text-forest"
+                    isDark ? "text-leaf hover:text-white" : "text-[#198754] hover:text-[#123D2B]"
                   }`}
                 >
                   <RotateCcw className="w-3 h-3" />
@@ -468,26 +468,26 @@ export default function PlantsCatalogClient() {
             {filteredPlants.length === 0 ? (
               <div
                 role="status"
-                className={`py-16 px-6 text-center rounded-3xl border border-dashed max-w-[720px] mx-auto my-8 ${
+                className={`py-16 px-6 text-center rounded-[14px] border border-dashed max-w-[720px] mx-auto my-8 ${
                   isDark
                     ? "bg-forest/40 border-ivory/20 text-ivory"
-                    : "bg-white/80 border-forest/20 text-forest shadow-sm"
+                    : "bg-white border-[#e2e9e4] text-[#333333] shadow-chaka-card"
                 }`}
               >
                 <Leaf className="w-10 h-10 text-leaf/40 mx-auto mb-3" />
                 <h3
                   className={`font-heading font-bold text-xl mb-1 leading-7 ${
-                    isDark ? "text-ivory" : "text-forest"
+                    isDark ? "text-ivory" : "text-[#333333]"
                   }`}
                 >
-                  No matching plants in catalog
+                  No matching plants found
                 </h3>
                 <p
                   className={`text-xs sm:text-base font-sans mb-6 max-w-sm mx-auto leading-4 sm:leading-6 ${
-                    isDark ? "text-ivory/70" : "text-forest/70"
+                    isDark ? "text-ivory/70" : "text-[#78837c]"
                   }`}
                 >
-                  We couldn&apos;t find anything matching your filter criteria. Check with us on WhatsApp for unlisted nursery stock.
+                  We couldn&apos;t find anything matching your filter criteria. Inquire on WhatsApp for unlisted nursery stock.
                 </p>
                 <button
                   type="button"

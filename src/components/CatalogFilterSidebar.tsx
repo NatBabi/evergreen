@@ -50,26 +50,26 @@ export function CatalogFilterSidebar({
   return (
     <aside
       aria-label="Plant catalog filter controls"
-      className={`w-full rounded-3xl p-5 border transition-all duration-300 shadow-sm ${
+      className={`w-full rounded-[14px] p-5 border transition-all duration-300 shadow-chaka-card ${
         isDark
           ? "bg-forest/50 border-ivory/15 text-ivory"
-          : "bg-white/95 border-forest/15 text-forest shadow-sm"
+          : "bg-white border-[#e2e9e4] text-[#333333]"
       }`}
     >
       {/* Sidebar Header */}
       <div className={`flex items-center justify-between pb-4 border-b ${
-        isDark ? "border-ivory/10" : "border-forest/10"
+        isDark ? "border-ivory/10" : "border-[#e2e9e4]"
       }`}>
         <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-xl bg-leaf/20 text-leaf flex items-center justify-center">
+          <div className="w-8 h-8 rounded-[9px] bg-[#e8f7ef] text-[#157347] dark:bg-leaf/20 dark:text-leaf flex items-center justify-center">
             <SlidersHorizontal className="w-4 h-4" />
           </div>
           <div>
-            <h2 className="font-heading font-bold text-base tracking-tight leading-none">
+            <h2 className="font-heading font-bold text-base tracking-tight leading-none text-[#333333] dark:text-ivory">
               Filter Plants
             </h2>
             <p className={`text-[11px] font-sans mt-0.5 leading-none ${
-              isDark ? "text-ivory/60" : "text-forest/60"
+              isDark ? "text-ivory/60" : "text-[#78837c]"
             }`}>
               {filteredCount} of {totalCount} specimens
             </p>
@@ -81,7 +81,7 @@ export function CatalogFilterSidebar({
             type="button"
             onClick={onReset}
             className={`text-xs flex items-center gap-1 font-medium transition-colors ${
-              isDark ? "text-leaf hover:text-white" : "text-leaf hover:text-forest"
+              isDark ? "text-leaf hover:text-white" : "text-[#198754] hover:text-[#123D2B]"
             }`}
             title="Reset all filters"
           >
@@ -92,20 +92,20 @@ export function CatalogFilterSidebar({
       </div>
 
       <div className="space-y-4 pt-4">
-        {/* 1. Search Field */}
+        {/* 1. Search Field (Chaka Input Recipe: 9px corners, #fbfcfb background, #d9e3dc border) */}
         <div className="space-y-1.5">
           <label
             htmlFor="catalog-search-input"
-            className={`block text-xs font-semibold uppercase tracking-wider ${
-              isDark ? "text-ivory/70" : "text-forest/70"
+            className={`block text-[11px] font-bold uppercase tracking-wider ${
+              isDark ? "text-ivory/70" : "text-[#78837c]"
             }`}
           >
             Search
           </label>
-          <div className={`relative flex items-center rounded-xl border px-3 py-2 transition-colors ${
+          <div className={`relative flex items-center rounded-[9px] border px-3 py-2 transition-all ${
             isDark
               ? "bg-forest-deep/60 border-ivory/15 focus-within:border-leaf"
-              : "bg-forest/5 border-forest/15 focus-within:border-leaf"
+              : "bg-[#fbfcfb] border-[#d9e3dc] focus-within:border-[#198754] focus-within:focus-chaka-ring"
           }`}>
             <Search className="w-4 h-4 text-leaf shrink-0 mr-2" />
             <input
@@ -115,7 +115,7 @@ export function CatalogFilterSidebar({
               onChange={(e) => onSearchChange(e.target.value)}
               placeholder="Search plants..."
               className={`w-full bg-transparent text-xs font-sans outline-none focus:outline-none focus:ring-0 border-none ${
-                isDark ? "text-ivory placeholder:text-ivory/40" : "text-forest placeholder:text-forest/40"
+                isDark ? "text-ivory placeholder:text-ivory/40" : "text-[#333333] placeholder:text-[#a5afa8]"
               }`}
             />
           </div>
@@ -125,30 +125,30 @@ export function CatalogFilterSidebar({
         <div className="space-y-1.5">
           <label
             htmlFor="catalog-category-select"
-            className={`block text-xs font-semibold uppercase tracking-wider ${
-              isDark ? "text-ivory/70" : "text-forest/70"
+            className={`block text-[11px] font-bold uppercase tracking-wider ${
+              isDark ? "text-ivory/70" : "text-[#78837c]"
             }`}
           >
             Plant Category
           </label>
-          <div className={`relative rounded-xl border transition-colors ${
+          <div className={`relative rounded-[9px] border transition-all ${
             isDark
               ? "bg-forest-deep/60 border-ivory/15 focus-within:border-leaf"
-              : "bg-forest/5 border-forest/15 focus-within:border-leaf"
+              : "bg-[#fbfcfb] border-[#d9e3dc] focus-within:border-[#198754] focus-within:focus-chaka-ring"
           }`}>
             <select
               id="catalog-category-select"
               value={activeCategory}
               onChange={(e) => onCategoryChange(e.target.value as FilterId)}
-              className={`w-full bg-transparent text-xs font-sans py-2.5 px-3 rounded-xl outline-none focus:outline-none focus:ring-0 border-none cursor-pointer appearance-none ${
-                isDark ? "text-ivory" : "text-forest"
+              className={`w-full bg-transparent text-xs font-sans py-2 px-3 rounded-[9px] outline-none focus:outline-none focus:ring-0 border-none cursor-pointer appearance-none ${
+                isDark ? "text-ivory" : "text-[#333333]"
               }`}
             >
               {CATEGORY_OPTIONS.map((cat) => (
                 <option
                   key={cat.id}
                   value={cat.id}
-                  className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#123D2B]"}
+                  className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#333333]"}
                 >
                   {cat.label} ({categoryCounts[cat.id] ?? 0})
                 </option>
@@ -164,35 +164,35 @@ export function CatalogFilterSidebar({
         <div className="space-y-1.5">
           <label
             htmlFor="catalog-light-select"
-            className={`block text-xs font-semibold uppercase tracking-wider ${
-              isDark ? "text-ivory/70" : "text-forest/70"
+            className={`block text-[11px] font-bold uppercase tracking-wider ${
+              isDark ? "text-ivory/70" : "text-[#78837c]"
             }`}
           >
             Light Requirement
           </label>
-          <div className={`relative rounded-xl border transition-colors ${
+          <div className={`relative rounded-[9px] border transition-all ${
             isDark
               ? "bg-forest-deep/60 border-ivory/15 focus-within:border-leaf"
-              : "bg-forest/5 border-forest/15 focus-within:border-leaf"
+              : "bg-[#fbfcfb] border-[#d9e3dc] focus-within:border-[#198754] focus-within:focus-chaka-ring"
           }`}>
             <select
               id="catalog-light-select"
               value={selectedLight}
               onChange={(e) => onLightChange(e.target.value as LightOption)}
-              className={`w-full bg-transparent text-xs font-sans py-2.5 px-3 rounded-xl outline-none focus:outline-none focus:ring-0 border-none cursor-pointer appearance-none ${
-                isDark ? "text-ivory" : "text-forest"
+              className={`w-full bg-transparent text-xs font-sans py-2 px-3 rounded-[9px] outline-none focus:outline-none focus:ring-0 border-none cursor-pointer appearance-none ${
+                isDark ? "text-ivory" : "text-[#333333]"
               }`}
             >
-              <option value="all" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#123D2B]"}>
+              <option value="all" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#333333]"}>
                 All light levels
               </option>
-              <option value="bright" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#123D2B]"}>
+              <option value="bright" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#333333]"}>
                 Bright indirect light
               </option>
-              <option value="low" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#123D2B]"}>
+              <option value="low" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#333333]"}>
                 Low / medium light
               </option>
-              <option value="direct" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#123D2B]"}>
+              <option value="direct" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#333333]"}>
                 Direct sun / outdoor
               </option>
             </select>
@@ -206,35 +206,35 @@ export function CatalogFilterSidebar({
         <div className="space-y-1.5">
           <label
             htmlFor="catalog-sort-select"
-            className={`block text-xs font-semibold uppercase tracking-wider ${
-              isDark ? "text-ivory/70" : "text-forest/70"
+            className={`block text-[11px] font-bold uppercase tracking-wider ${
+              isDark ? "text-ivory/70" : "text-[#78837c]"
             }`}
           >
             Sort By
           </label>
-          <div className={`relative rounded-xl border transition-colors ${
+          <div className={`relative rounded-[9px] border transition-all ${
             isDark
               ? "bg-forest-deep/60 border-ivory/15 focus-within:border-leaf"
-              : "bg-forest/5 border-forest/15 focus-within:border-leaf"
+              : "bg-[#fbfcfb] border-[#d9e3dc] focus-within:border-[#198754] focus-within:focus-chaka-ring"
           }`}>
             <select
               id="catalog-sort-select"
               value={sortBy}
               onChange={(e) => onSortChange(e.target.value as SortOption)}
-              className={`w-full bg-transparent text-xs font-sans py-2.5 px-3 rounded-xl outline-none focus:outline-none focus:ring-0 border-none cursor-pointer appearance-none ${
-                isDark ? "text-ivory" : "text-forest"
+              className={`w-full bg-transparent text-xs font-sans py-2 px-3 rounded-[9px] outline-none focus:outline-none focus:ring-0 border-none cursor-pointer appearance-none ${
+                isDark ? "text-ivory" : "text-[#333333]"
               }`}
             >
-              <option value="recommended" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#123D2B]"}>
+              <option value="recommended" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#333333]"}>
                 Recommended
               </option>
-              <option value="price-asc" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#123D2B]"}>
+              <option value="price-asc" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#333333]"}>
                 Price: Low to High
               </option>
-              <option value="price-desc" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#123D2B]"}>
+              <option value="price-desc" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#333333]"}>
                 Price: High to Low
               </option>
-              <option value="name-asc" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#123D2B]"}>
+              <option value="name-asc" className={isDark ? "bg-[#071B14] text-[#F7F5EE]" : "bg-white text-[#333333]"}>
                 Name: A to Z
               </option>
             </select>
@@ -244,12 +244,12 @@ export function CatalogFilterSidebar({
           </div>
         </div>
 
-        {/* Action Buttons */}
+        {/* Action Buttons (Preserving Full Roundness and Brand Color) */}
         <div className="pt-2 space-y-2">
           <button
             type="button"
             onClick={onApply}
-            className="w-full py-3 px-4 rounded-xl bg-leaf text-ivory font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-leaf/90 transition-all shadow-sm active:scale-95 min-h-[44px]"
+            className="w-full py-2.5 px-4 rounded-full bg-leaf text-ivory font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 hover:bg-leaf/90 transition-all shadow-sm active:scale-95 min-h-[42px]"
           >
             <Check className="w-4 h-4" />
             <span>Apply Filters</span>

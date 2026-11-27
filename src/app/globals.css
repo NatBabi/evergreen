@@ -11,6 +11,18 @@
   --color-ivory-dark: #ECE7DA;
   --color-charcoal: #17201A;
 
+  /* Chaka Plants (chakaplants.com Livery Design Kit v1) Tokens */
+  --color-chaka-bg: #ffffff;
+  --color-chaka-surface: #f4f7f4;
+  --color-chaka-text: #78837c;
+  --color-chaka-text-dark: #333333;
+  --color-chaka-text-muted: #a5afa8;
+  --color-chaka-border: #e2e9e4;
+  --color-chaka-badge-bg: #e8f7ef;
+  --color-chaka-badge-text: #157347;
+  --color-chaka-input-bg: #fbfcfb;
+  --color-chaka-input-border: #d9e3dc;
+
   --font-sans: "Plus Jakarta Sans", "DM Sans", "Noto Sans Ethiopic", system-ui, -apple-system, sans-serif;
   --font-heading: "Plus Jakarta Sans", "Outfit", "Noto Sans Ethiopic", system-ui, sans-serif;
   --font-serif: "Cormorant Garamond", "Noto Serif Ethiopic", Georgia, serif;
@@ -38,6 +50,23 @@ body {
   max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Chaka Plants component helpers (chakaplants.com Livery v1) */
+.shadow-chaka-card {
+  box-shadow: 0px 4px 16px 0px rgba(20, 60, 40, 0.043);
+}
+
+.focus-chaka-ring {
+  outline: 3px solid rgba(25, 135, 84, 0.45);
+}
+
+.chaka-hover-lift {
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.chaka-hover-lift:hover {
+  transform: translateY(-2px);
 }
 
 /* Botanical Subtle Paper Grain (3% opacity) */
